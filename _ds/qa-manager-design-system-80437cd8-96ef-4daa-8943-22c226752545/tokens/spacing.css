@@ -1,0 +1,44 @@
+/* ───────────────────────────────────────────────────────────────
+   spacing.css — spacing, radii, shadows, layout
+   8px base grid. Card radius 12px. Soft layered shadows on light.
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Spacing scale (8px base) ─────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radii ────────────────────────────────────────────────── */
+  --radius-sm:   6px;    /* small buttons, inputs chips */
+  --radius-md:   8px;    /* buttons, inputs */
+  --radius-card: 12px;   /* cards, tables */
+  --radius-lg:   18px;   /* modals, large panels */
+  --radius-pill: 999px;  /* badges, tabs, toggles */
+
+  /* ── Shadows (light theme — soft & layered) ───────────────── */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-lg:  0 4px 20px rgba(0,0,0,0.10), 0 8px 32px rgba(83,74,183,0.07);
+  --shadow-modal: 0 16px 48px rgba(0,0,0,0.14), 0 4px 16px rgba(0,0,0,0.08);
+  --shadow-primary: 0 2px 8px rgba(83,74,183,0.28);
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  --sidebar-w:      248px;
+  --sidebar-w-min:  60px;
+  --topbar-h:       56px;
+  --content-pad:    36px 48px;
+
+  /* ── Motion ───────────────────────────────────────────────── */
+  --ease-out:   cubic-bezier(0.4, 0, 0.2, 1);    /* @kind other */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */
+  --dur-fast:   0.14s; /* @kind other */
+  --dur-base:   0.20s; /* @kind other */
+  --dur-slow:   0.30s; /* @kind other */
+}

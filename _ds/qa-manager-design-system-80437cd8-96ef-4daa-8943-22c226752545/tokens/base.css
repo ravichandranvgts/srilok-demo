@@ -1,0 +1,26 @@
+/* ───────────────────────────────────────────────────────────────
+   base.css — minimal global reset + body defaults
+   Keeps specimen cards & kits consistent. Component styling lives
+   inline in the React components / kit markup.
+   ─────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-md-size);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: var(--primary-50); color: var(--primary-900); }
+
+/* Thin, unobtrusive scrollbars matching the brand */
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }

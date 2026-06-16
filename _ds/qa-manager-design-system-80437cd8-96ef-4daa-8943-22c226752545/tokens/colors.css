@@ -1,0 +1,91 @@
+/* ───────────────────────────────────────────────────────────────
+   colors.css — QA Manager color system
+   Figma source of truth: primary #534AB7 · surface #F4F3EE
+   Light is the canonical theme; dark overrides under [data-theme="dark"]
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Primary (violet) ─────────────────────────────────────── */
+  --primary:       #534AB7;   /* brand primary — buttons, links, active */
+  --primary-50:    #EEEDFE;   /* tint — soft fills, active nav, info bg */
+  --primary-900:   #26215C;   /* deep — on-tint text, logo glyph */
+  --primary-rgb:   83, 74, 183; /* @kind other */
+
+  /* ── Semantic status ──────────────────────────────────────── */
+  --pass:          #1D9E75;   /* passed / success / released */
+  --fail:          #D85A30;   /* failed / critical / destructive */
+  --warning:       #BA7517;   /* warning / blocked / partial */
+  --skipped:       #888780;   /* skipped / neutral / muted */
+
+  --pass-rgb:      29, 158, 117; /* @kind other */
+  --fail-rgb:      216, 90, 48;  /* @kind other */
+  --warning-rgb:   186, 117, 23; /* @kind other */
+  --skipped-rgb:   136, 135, 128;/* @kind other */
+
+  /* ── Surfaces ─────────────────────────────────────────────── */
+  --surface:       #F4F3EE;   /* page background */
+  --surface-dark:  #111111;   /* dark canvas / inverted blocks */
+
+  /* ── Ink (text) ───────────────────────────────────────────── */
+  --ink:           #111111;   /* primary text */
+  --ink-soft:      #6B6A65;   /* secondary text, labels */
+  --ink-mute:      #A8A69C;   /* captions, placeholders, disabled */
+
+  /* ── Lines & elevated surfaces ────────────────────────────── */
+  --bg-card:       #FFFFFF;   /* card / table / input surface */
+  --bg-elevated:   #FFFFFF;   /* dropdowns, modals, tooltips */
+  --bg-hover:      #EEEDFE;   /* row / item hover */
+  --line:          #D3D1C7;   /* borders */
+  --line-soft:     rgba(211, 209, 199, 0.55); /* subtle dividers */
+
+  /* ── Status tints (badge / alert backgrounds) ─────────────── */
+  --pass-soft:     rgba(29, 158, 117, 0.10);
+  --fail-soft:     rgba(216, 90, 48, 0.10);
+  --warning-soft:  rgba(186, 117, 23, 0.10);
+  --skipped-soft:  rgba(136, 135, 128, 0.12);
+  --primary-soft:  rgba(83, 74, 183, 0.09);
+
+  /* ── Badge foreground/background pairs (Figma-exact) ──────── */
+  --badge-pass-bg:  #E1F5EE;  --badge-pass-fg:  #085041;
+  --badge-fail-bg:  #FAECE7;  --badge-fail-fg:  #712B13;
+  --badge-warn-bg:  #FAEEDA;  --badge-warn-fg:  #633806;
+  --badge-skip-bg:  #F1EFE8;  --badge-skip-fg:  #444441;
+  --badge-run-bg:   #EEEDFE;  --badge-run-fg:   #3C3489;
+
+  /* ── Accent aliases (legacy bridge to existing app code) ──── */
+  --accent:        var(--primary);
+  --accent-rgb:    var(--primary-rgb);
+  --accent-soft:   var(--primary-soft);
+  --accent-text:   #FFFFFF;
+}
+
+/* ── Dark canvas override (optional inverted theme) ─────────── */
+[data-theme="dark"] {
+  --surface:       #111111;
+  --bg-card:       rgba(255, 255, 255, 0.04);
+  --bg-elevated:   #1A1A1C;
+  --bg-hover:      rgba(255, 255, 255, 0.05);
+
+  --ink:           #F0EFE9;
+  --ink-soft:      #888780;
+  --ink-mute:      #5A5953;
+
+  --line:          rgba(255, 255, 255, 0.08);
+  --line-soft:     rgba(255, 255, 255, 0.04);
+
+  --primary:       #7B72D4;
+  --primary-rgb:   123, 114, 212; /* @kind other */
+  --primary-soft:  rgba(123, 114, 212, 0.14);
+  --primary-50:    rgba(123, 114, 212, 0.14);
+
+  --pass-soft:     rgba(29, 158, 117, 0.14);
+  --fail-soft:     rgba(216, 90, 48, 0.14);
+  --warning-soft:  rgba(186, 117, 23, 0.14);
+  --skipped-soft:  rgba(136, 135, 128, 0.14);
+
+  --badge-pass-bg: rgba(29,158,117,0.14);  --badge-pass-fg: #4CD4A6;
+  --badge-fail-bg: rgba(216,90,48,0.14);   --badge-fail-fg: #F4906A;
+  --badge-warn-bg: rgba(186,117,23,0.14);  --badge-warn-fg: #E6A840;
+  --badge-skip-bg: rgba(136,135,128,0.14); --badge-skip-fg: #A8A69C;
+  --badge-run-bg:  rgba(123,114,212,0.14); --badge-run-fg:  #B0ABEF;
+}

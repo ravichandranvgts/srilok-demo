@@ -1,0 +1,7 @@
+/* ───────────────────────────────────────────────────────────────
+   fonts.css — webfonts
+   Inter (primary, all weights) + JetBrains Mono (IDs, numeric values).
+   Both fetched from Google Fonts. Inter is the specified brand face.
+   ─────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');

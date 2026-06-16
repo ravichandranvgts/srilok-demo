@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SRILOK — Real Estate Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* fonts (tweakable) */
+    --font-ui: 'Hanken Grotesk', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* warm neutral surfaces */
+    --bg: #f4f1ea;
+    --surface: #ffffff;
+    --surface-2: #faf8f3;
+    --surface-inset: #f1ede4;
+    --border: #e6e0d4;
+    --border-strong: #d8d1c1;
+
+    /* warm ink text */
+    --text: #211f18;
+    --text-2: #6c6657;
+    --text-3: #9a9485;
+
+    /* sidebar — deep evergreen */
+    --sidebar-bg: #11231d;
+    --sidebar-bg-2: #16291f;
+    --sidebar-fg: #e8ede9;
+    --sidebar-fg-2: #8ba093;
+    --sidebar-border: #213b30;
+
+    /* accent (tweakable) — evergreen */
+    --accent: #1f6f54;
+    --accent-deep: #185541;
+    --accent-fg: #ffffff;
+    --accent-soft: #e4efe9;
+    --accent-soft-2: #d4e7de;
+
+    /* warm clay secondary */
+    --clay: #c0673a;
+    --clay-soft: #f6e7df;
+
+    /* plot / pipeline status */
+    --st-available: #2f8f5b;  --st-available-bg: #e3f3ea;
+    --st-blocked:   #cf8a1d;  --st-blocked-bg:   #f8ecd4;
+    --st-booked:    #2f6fb3;  --st-booked-bg:    #e2ecf7;
+    --st-sold:      #3c4257;  --st-sold-bg:      #e7e8ee;
+    --st-cancelled: #c5453b;  --st-cancelled-bg: #f8e2e0;
+
+    /* radii */
+    --r-xs: 6px; --r-sm: 9px; --r: 13px; --r-lg: 18px; --r-xl: 26px;
+
+    /* shadow */
+    --sh-sm: 0 1px 2px rgba(33,31,24,.05), 0 1px 3px rgba(33,31,24,.04);
+    --sh: 0 2px 4px rgba(33,31,24,.04), 0 6px 16px rgba(33,31,24,.06);
+    --sh-lg: 0 12px 40px rgba(33,31,24,.12), 0 4px 12px rgba(33,31,24,.06);
+    --sh-pop: 0 18px 60px rgba(17,35,29,.22);
+
+    /* density (tweakable via data-density) */
+    --pad: 24px;
+    --gap: 20px;
+    --row-h: 46px;
+    --fs: 15px;
+    --radius-scale: 1;
+  }
+
+  [data-density="compact"] {
+    --pad: 16px;
+    --gap: 13px;
+    --row-h: 38px;
+    --fs: 13.5px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: var(--fs);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  #root { height: 100%; }
+  button { font-family: inherit; cursor: pointer; }
+  input, select, textarea { font-family: inherit; }
+  ::selection { background: var(--accent-soft-2); }
+
+  /* tabular figures for money/numbers */
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  /* scrollbars */
+  ::-webkit-scrollbar { width: 11px; height: 11px; }
+  ::-webkit-scrollbar-thumb { background: rgba(33,31,24,.16); border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(33,31,24,.28); background-clip: padding-box; border: 3px solid transparent; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* loading splash */
+  #boot { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); z-index: 9999; transition: opacity .4s; }
+  #boot .mark { width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 22px; letter-spacing: -1px; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1 } 50% { transform: scale(.92); opacity: .7 } }
+
+  @keyframes fadeUp { from { transform: translateY(10px); } to { transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scaleIn { from { transform: scale(.97); } to { transform: none; } }
+  @keyframes slideInRight { from { transform: translateX(24px); } to { transform: none; } }
+  @keyframes growBar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes drawDash { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+  <div id="boot"><div class="mark">S</div></div>
+  <div id="root"></div>
+
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" rx="20" fill="#11231d"/>
+      <rect x="30" y="30" width="40" height="40" rx="8" fill="#1f6f54"/>
+      <text x="50" y="62" font-family="sans-serif" font-size="30" font-weight="800" fill="#fff" text-anchor="middle">S</text>
+    </svg>
+  </template>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="app/tweaks-panel.jsx"></script>
+  <script type="text/babel" src="app/data.jsx"></script>
+  <script type="text/babel" src="app/data-team.jsx"></script>
+  <script type="text/babel" src="app/data-booking.jsx"></script>
+  <script type="text/babel" src="app/ui.jsx"></script>
+  <script type="text/babel" src="app/charts.jsx"></script>
+  <script type="text/babel" src="app/screen-dashboard.jsx"></script>
+  <script type="text/babel" src="app/screen-inventory.jsx"></script>
+  <script type="text/babel" src="app/screen-leads.jsx"></script>
+  <script type="text/babel" src="app/screen-flows.jsx"></script>
+  <script type="text/babel" src="app/screen-booking-detail.jsx"></script>
+  <script type="text/babel" src="app/screen-finance.jsx"></script>
+  <script type="text/babel" src="app/screen-reports.jsx"></script>
+  <script type="text/babel" src="app/screen-projects.jsx"></script>
+  <script type="text/babel" src="app/screen-clients.jsx"></script>
+  <script type="text/babel" src="app/screen-team.jsx"></script>
+  <script type="text/babel" src="app/screen-portal.jsx"></script>
+  <script type="text/babel" src="app/app.jsx"></script>
+</body>
+</html>
